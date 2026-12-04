@@ -37,8 +37,9 @@ def load_terms(path: Path) -> list[tuple[str, re.Pattern[str]]]:
         t = normalize(line.strip())
         if not t or t.startswith("#"):
             continue
-        # Palabra completa: no puede tener letra/dígito pegado a ninguno de los lados.
-        pattern = re.compile(r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])")
+        # Inicio de palabra: atrapa identificadores compuestos («TerminoVoz», «termino_x») sin
+        # dar falsos positivos dentro de otras palabras (un término no se busca a mitad de palabra).
+        pattern = re.compile(r"(?<![a-z0-9])" + re.escape(t))
         terms.append((t, pattern))
     return terms
 

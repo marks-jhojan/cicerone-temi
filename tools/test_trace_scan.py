@@ -18,10 +18,16 @@ def test_detects_accented_and_case_insensitive(tmp_path):
     assert len(hits) == 1 and hits[0].endswith(":1:animo")
 
 
-def test_whole_word_only(tmp_path):
+def test_word_start_only(tmp_path):
     f = tmp_path / "a.kt"
-    f.write_text("animosidad\n", encoding="utf-8")
+    f.write_text("desanimo\n", encoding="utf-8")
     assert trace_scan.scan([f], _terms(tmp_path, "animo")) == []
+
+
+def test_catches_compound_identifiers(tmp_path):
+    f = tmp_path / "a.kt"
+    f.write_text('const val TAG = "AnimoVoice"\nval animo_x = 1\n', encoding="utf-8")
+    assert len(trace_scan.scan([f], _terms(tmp_path, "animo"))) == 2
 
 
 def test_phrase_and_clean_file(tmp_path):
