@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/statusPill"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_pill_neutral"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/pill_pad_h"
+    android:paddingTop="@dimen/pill_pad_v"
+    android:paddingEnd="@dimen/pill_pad_h"
+    android:paddingBottom="@dimen/pill_pad_v">
+
+    <View
+        android:id="@+id/statusDot"
+        android:layout_width="@dimen/pill_dot"
+        android:layout_height="@dimen/pill_dot"
+        android:background="@drawable/dot_neutral" />
+
+    <TextView
+        android:id="@+id/statusText"
+        style="@style/Text.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/gap_s"
+        android:text="@string/status_no_robot" />
+</LinearLayout>

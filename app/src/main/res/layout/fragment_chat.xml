@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/topBar"
+        layout="@layout/view_top_bar" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingTop="@dimen/gap_xl"
+        android:paddingEnd="@dimen/margin_screen"
+        android:paddingBottom="@dimen/subtitle_reserved">
+
+        <!-- Conversación -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.7"
+            android:background="@drawable/bg_card_glass"
+            android:orientation="vertical"
+            android:padding="@dimen/gap_l">
+
+            <ScrollView
+                android:id="@+id/scroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:id="@+id/messages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <!-- Preguntas sugeridas (chips) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/suggestions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilQuestion"
+                    style="@style/Widget.Cicerone.TextInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/chat_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etQuestion"
+                        style="@style/Widget.Cicerone.TextInput.Edit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionSend"
+                        android:inputType="textCapSentences"
+                        android:maxLength="300" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSend"
+                    style="@style/Widget.Cicerone.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/gap_m"
+                    android:text="@string/chat_send"
+                    app:icon="@drawable/ic_send"
+                    app:iconSize="@dimen/icon_inline" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Panel de voz -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/gap_xl"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.Kicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/chat_kicker" />
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_xs"
+                android:text="@string/chat_title" />
+
+            <LinearLayout
+                android:id="@+id/voicePanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_l"
+                android:background="@drawable/bg_card_glass"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/gap_l">
+
+                <TextView
+                    android:id="@+id/stateText"
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/chat_state_idle" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMic"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="@dimen/mic_big"
+                    android:layout_height="@dimen/mic_big"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:contentDescription="@string/chat_mic_cd"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    app:backgroundTint="@color/accent_cyan"
+                    app:cornerRadius="@dimen/mic_big"
+                    app:icon="@drawable/ic_mic"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="@dimen/icon_glyph"
+                    app:iconTint="@color/bg_base"
+                    app:rippleColor="@color/ripple_light" />
+
+                <io.github.marks_jhojan.cicerone.ui.view.MicLevelView
+                    android:id="@+id/micLevel"
+                    android:layout_width="@dimen/mic_big"
+                    android:layout_height="@dimen/level_h"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/transcript"
+                    style="@style/Text.Body.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s"
+                    android:gravity="center"
+                    android:maxLines="3"
+                    android:ellipsize="start"
+                    android:text="@string/chat_transcript_idle"
+                    android:textSize="@dimen/text_transcript" />
+
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/modeText"
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chat_mode_local" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

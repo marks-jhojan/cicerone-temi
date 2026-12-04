@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_base">
+
+    <io.github.marks_jhojan.cicerone.ui.view.DotGridView
+        android:id="@+id/dotGrid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Barra de subtítulos: visible solo mientras Temi habla -->
+    <LinearLayout
+        android:id="@+id/subtitleBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:layout_marginBottom="@dimen/section_bottom"
+        android:background="@drawable/bg_subtitle"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/subtitle_pad_h"
+        android:paddingTop="@dimen/subtitle_pad_v"
+        android:paddingEnd="@dimen/subtitle_pad_h"
+        android:paddingBottom="@dimen/subtitle_pad_v"
+        android:visibility="gone">
+
+        <io.github.marks_jhojan.cicerone.ui.view.VoiceBarsView
+            android:id="@+id/voiceBars"
+            android:layout_width="@dimen/voice_bar_h"
+            android:layout_height="@dimen/voice_bar_h" />
+
+        <TextView
+            android:id="@+id/subtitleText"
+            style="@style/Text.Body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_l"
+            android:layout_weight="1"
+            android:maxLines="3"
+            android:ellipsize="end"
+            android:textSize="@dimen/subtitle_text" />
+    </LinearLayout>
+</FrameLayout>

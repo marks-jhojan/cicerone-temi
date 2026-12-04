@@ -1,0 +1,49 @@
+{
+  "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "archivo": "onnx/model_qint8_arm64.onnx",
+  "fecha": "2026-11-10",
+  "bytes": 118412397,
+  "sha256": "970ff2afa28f77a889d32119c28b693475002d7f2e1446d358f0e9b4be834a7d",
+  "dim": 384,
+  "max_tokens": 128,
+  "pooling": "mean",
+  "entradas": [
+    "input_ids",
+    "attention_mask",
+    "token_type_ids"
+  ],
+  "salidas": [
+    "last_hidden_state"
+  ],
+  "paridad": {
+    "coseno_medio": 0.99529,
+    "coseno_min": 0.97398,
+    "top1_igual": "68/74",
+    "ok": false
+  },
+  "tokenizador": {
+    "modelo": "Unigram",
+    "unk_id": 3,
+    "byte_fallback": false,
+    "normalizer": {
+      "type": "Precompiled"
+    },
+    "pre_tokenizer": {
+      "type": "Sequence",
+      "pretokenizers": [
+        {
+          "type": "WhitespaceSplit"
+        },
+        {
+          "type": "Metaspace",
+          "replacement": "▁",
+          "prepend_scheme": "always",
+          "split": true
+        }
+      ]
+    },
+    "post_processor": {
+      "type": "TemplateProcessing"
+    }
+  }
+}

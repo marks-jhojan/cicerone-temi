@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/standbyRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:contentDescription="@string/cd_standby"
+    android:focusable="true">
+
+    <include
+        android:id="@+id/brand"
+        layout="@layout/view_brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/brand_top" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="@dimen/margin_screen"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:background="@drawable/bg_pill_cyan"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/pill_pad_h"
+        android:paddingTop="@dimen/pill_pad_v"
+        android:paddingEnd="@dimen/pill_pad_h"
+        android:paddingBottom="@dimen/pill_pad_v">
+
+        <View
+            android:layout_width="@dimen/pill_dot"
+            android:layout_height="@dimen/pill_dot"
+            android:background="@drawable/dot_cyan" />
+
+        <TextView
+            style="@style/Text.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_s"
+            android:text="@string/status_standby"
+            android:textColor="@color/cyan_soft" />
+    </LinearLayout>
+
+    <io.github.marks_jhojan.cicerone.ui.view.TemiFaceView
+        android:id="@+id/face"
+        android:layout_width="@dimen/face_size"
+        android:layout_height="@dimen/face_size"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/face_margin_top"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="@dimen/margin_screen"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/cta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_cta"
+                android:elevation="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/cta_pad_h"
+                android:paddingTop="@dimen/cta_pad_v"
+                android:paddingEnd="@dimen/cta_pad_h"
+                android:paddingBottom="@dimen/cta_pad_v">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_inline"
+                    android:layout_height="@dimen/icon_inline"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_touch"
+                    app:tint="@color/text_primary" />
+
+                <TextView
+                    style="@style/Text.Cta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/gap_m"
+                    android:text="@string/standby_cta" />
+            </LinearLayout>
+
+            <!-- Palabra de activación (28 oct) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/gap_xl"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_inline"
+                    android:layout_height="@dimen/icon_inline"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_mic"
+                    app:tint="@color/cyan_soft" />
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/gap_s"
+                    android:text="@string/standby_voice_hint"
+                    android:textAllCaps="false"
+                    android:textColor="@color/cyan_soft"
+                    android:textSize="@dimen/text_body" />
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <TextView
+            style="@style/Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_caption"
+            android:text="@string/standby_caption" />
+    </LinearLayout>
+</FrameLayout>

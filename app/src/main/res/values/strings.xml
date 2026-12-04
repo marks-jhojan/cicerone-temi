@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cicerone</string>
+    <string name="brand_title">{lugar_corto}</string>
+    <string name="brand_subtitle_full">{lugar}</string>
+    <string name="status_standby">MODO REPOSO</string>
+    <string name="status_ready">ROBOT LISTO</string>
+    <string name="status_no_robot">SIN ROBOT</string>
+    <string name="standby_cta">Toca la pantalla para comenzar</string>
+    <string name="standby_caption">Soy {robot}, tu anfitrión en {lugar}</string>
+    <string name="standby_voice_hint">o di «Hola robot»</string>
+    <string name="menu_kicker">BIENVENIDO</string>
+    <string name="menu_title">Hola, soy {robot}. ¿Qué quieres conocer?</string>
+    <string name="card_explorer_title">Explorador</string>
+    <string name="card_explorer_desc">Las áreas y temas de {lugar_corto}, con su explicación en voz.</string>
+    <string name="card_explorer_meta">ÁREAS · TEMAS · VOZ</string>
+    <string name="card_map_title">Cómo llegar</string>
+    <string name="card_map_desc">Croquis del lugar con la ruta hacia cada zona.</string>
+    <string name="card_map_meta">CROQUIS + VOZ GUIADA</string>
+    <string name="card_chat_title">Pregúntale a {robot}</string>
+    <string name="card_chat_desc">Háblale o escríbele: responde sobre {lugar_corto} y te indica cómo llegar.</string>
+    <string name="card_chat_meta">VOZ · «HOLA ROBOT»</string>
+    <string name="card_chat_badge">SIN IA EN LÍNEA</string>
+    <string name="placeholder_body">Pantalla en construcción</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_logo">Logo. Cinco toques seguidos abren el modo técnico</string>
+    <string name="cd_standby">Tocar para comenzar</string>
+    <string name="diag_title">Diagnóstico del robot</string>
+    <string name="diag_hint">Toma foto de esta pantalla o ejecuta: adb logcat -s CiceroneDiag</string>
+    <string name="diag_speak">Probar voz</string>
+    <string name="diag_refresh">Actualizar</string>
+    <string name="diag_tilt">Tilt %1$d°</string>
+    <string name="diag_sample_24">Texto de cuerpo a 24 px de diseño · ¿se lee a 1 m?</string>
+    <string name="diag_sample_28">Texto de cuerpo a 28 px de diseño · ¿se lee a 1 m?</string>
+    <string name="cd_settings">Ajustes del servidor (requiere PIN)</string>
+
+    <!-- Ajustes del servidor de IA (modo técnico) -->
+    <string name="settings_kicker">MODO TÉCNICO · ACCESO AUTORIZADO</string>
+    <string name="settings_title">Ajustes del servidor de IA</string>
+    <string name="settings_caption">Servidor compatible con la API de OpenAI (/v1/chat/completions): vLLM, Ollama u otro. Los valores se guardan en el robot; ninguna IP está escrita en el código.</string>
+    <string name="settings_url">URL base del servidor</string>
+    <string name="settings_url_placeholder">http://&lt;IP_SERVIDOR_LOCAL&gt;:&lt;PUERTO&gt;/v1</string>
+    <string name="settings_url_error">URL inválida. Formato: http://IP:PUERTO/v1</string>
+    <string name="settings_model">Nombre del modelo</string>
+    <string name="settings_model_placeholder">modelo_local</string>
+    <string name="settings_api_key">API key (opcional)</string>
+    <string name="settings_api_key_placeholder">EMPTY</string>
+    <string name="settings_timeout">Tiempo de espera: %1$d s</string>
+    <string name="settings_authorized">El responsable autorizó el modo asistente (preguntas abiertas)</string>
+    <string name="settings_authorized_note">Sin esta autorización, el asistente solo responde con el contenido del paquete y no envía nada al servidor.</string>
+    <string name="settings_new_pin">Nuevo PIN técnico (opcional, 4 a 8 dígitos)</string>
+    <string name="settings_pin_error">El PIN debe tener entre 4 y 8 dígitos</string>
+    <string name="settings_pin_default_warning">El PIN técnico sigue siendo el de fábrica. Cámbialo antes de dejar el robot en exhibición.</string>
+    <string name="settings_save">Guardar</string>
+    <string name="settings_test">Probar conexión</string>
+    <string name="settings_saved">Ajustes guardados</string>
+    <string name="settings_tools">HERRAMIENTAS</string>
+    <string name="settings_open_diag">Diagnóstico del robot</string>
+    <string name="conn_unknown">Sin probar</string>
+    <string name="conn_testing">Probando conexión…</string>
+    <string name="conn_ok">Conectado</string>
+    <string name="conn_ok_saved">🟢 Última prueba: conectado</string>
+    <string name="conn_fail">Sin conexión · verifica IP y red Wi-Fi</string>
+
+    <!-- Explorador -->
+    <string name="explorer_kicker">EXPLORADOR</string>
+    <string name="explorer_title">Toca un área para conocerla.</string>
+    <string name="topic_listen">Escuchar de nuevo</string>
+
+    <!-- Cómo llegar -->
+    <string name="directions_kicker">CÓMO LLEGAR</string>
+    <string name="directions_title">¿A dónde quieres ir?</string>
+    <string name="directions_pick">ELIGE UN DESTINO O TOCA UNA ZONA DEL CROQUIS</string>
+    <string name="directions_steps_to">Cómo llegar a %1$s</string>
+    <string name="directions_provisional">CROQUIS REFERENCIAL</string>
+    <string name="directions_source">CROQUIS DEL LUGAR</string>
+    <string name="directions_map_cd">Croquis con la ruta hacia el destino elegido</string>
+
+    <!-- Pregúntale a Temi -->
+    <string name="chat_kicker">PREGÚNTALE A {robot}</string>
+    <string name="chat_title">Habla conmigo</string>
+    <string name="chat_state_idle">TOCA EL MICRÓFONO O DI «HOLA ROBOT»</string>
+    <string name="chat_state_listening">TE ESCUCHO…</string>
+    <string name="chat_state_preparing">PREPARANDO EL MICRÓFONO…</string>
+    <string name="chat_state_thinking">PENSANDO…</string>
+    <string name="chat_state_speaking">RESPONDIENDO</string>
+    <string name="chat_transcript_idle">Por ejemplo: «¿Cuál es el horario?»</string>
+    <string name="chat_done">Toca para terminar</string>
+    <string name="chat_mic_cd">Hablar con {robot}</string>
+    <string name="chat_mic_error">No pude usar el micrófono: %1$s</string>
+    <string name="chat_mic_permission">Para hablar conmigo hay que permitir el micrófono. Mientras tanto puedes escribir tu pregunta.</string>
+    <string name="chat_mode_local">Respuestas sin conexión, con el contenido del lugar. Las preguntas abiertas usarán la IA del servidor cuando se habilite.</string>
+    <string name="chat_mode_llm">Preguntas frecuentes: contenido del lugar. Otras preguntas: IA del servidor local (puede equivocarse).</string>
+    <string name="chat_see_route">Ver en el croquis</string>
+    <string name="chat_see_topic">Ver en el Explorador</string>
+    <string name="chat_hint">Escribe tu pregunta</string>
+    <string name="chat_send">Enviar</string>
+    <string name="chat_suggestions">PREGUNTAS SUGERIDAS</string>
+    <string name="chat_welcome">Hola, soy {robot}. Pregúntame cómo llegar a cada zona, qué hay en {lugar_corto}, el horario o a quién contactar.</string>
+    <string name="chat_error">No pude responder: %1$s</string>
+    <string name="chat_disclaimer">Las respuestas las genera un modelo de IA del servidor local y pueden contener errores.</string>
+    <string name="chat_offline_title">El modo en línea requiere configuración</string>
+    <string name="chat_offline_body">El servidor de inteligencia artificial todavía no está configurado. Mientras tanto, puedes conocer el lugar desde el Explorador.</string>
+    <string name="chat_offline_unauthorized">El modo asistente aún no está autorizado por el responsable. Mientras tanto, puedes conocer el lugar desde el Explorador.</string>
+    <string name="chat_go_explorer">Ir al Explorador</string>
+</resources>

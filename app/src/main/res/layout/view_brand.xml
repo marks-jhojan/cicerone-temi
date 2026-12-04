@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- Logo de Cicerone (el nombre del lugar va al lado, desde el paquete).
+         5 toques sobre él abren el modo técnico. -->
+    <ImageView
+        android:id="@+id/logoBox"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/logo_h"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/cd_logo"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_cicerone_logo" />
+
+    <View
+        android:layout_width="@dimen/stroke_featured"
+        android:layout_height="@dimen/brand_divider_h"
+        android:layout_marginStart="@dimen/gap_l"
+        android:background="@color/border_subtle" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/gap_l"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Text.Brand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/brand_title" />
+
+        <TextView
+            android:id="@+id/brandSubtitle"
+            style="@style/Text.BrandSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/brand_subtitle_full" />
+    </LinearLayout>
+</LinearLayout>

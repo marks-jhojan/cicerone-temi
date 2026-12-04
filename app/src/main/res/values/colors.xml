@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tokens de diseño -->
+    <color name="brand_primary">#7C3AED</color>
+    <color name="brand_primary_dark">#6D28D9</color>
+    <color name="ruby">#FF1744</color>
+    <color name="bg_base">#0F172A</color>
+    <color name="bg_surface">#1E293B</color>
+    <color name="card_glass">#B31E293B</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="accent_cyan">#00E5FF</color>
+    <color name="accent_green">#10B981</color>
+    <!-- Derivados usados en el lienzo -->
+    <color name="text_tertiary">#CBD5E1</color>
+    <color name="border_subtle">#3394A3B8</color>
+    <color name="border_dashed">#8094A3B8</color>
+    <color name="cyan_soft">#7DF3FF</color>
+    <color name="cyan_fill">#1400E5FF</color>
+    <color name="cyan_fill_12">#1F00E5FF</color>
+    <color name="cyan_border">#5900E5FF</color>
+    <color name="cyan_border_40">#6600E5FF</color>
+    <color name="green_soft">#6EE7B7</color>
+    <color name="green_fill">#1F10B981</color>
+    <color name="green_border">#6610B981</color>
+    <color name="neutral_fill">#1F94A3B8</color>
+    <color name="neutral_border">#5994A3B8</color>
+    <color name="topbar_bg">#D90F172A</color>
+    <color name="icon_button_bg">#E61E293B</color>
+    <color name="ripple_light">#33FFFFFF</color>
+    <color name="red_fill">#1FFF1744</color>
+    <color name="red_border">#66FF1744</color>
+</resources>

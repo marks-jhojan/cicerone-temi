@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta compacta del Explorador (temas extra del paquete): icono | kicker + título | flecha.
+     Alto fijo por contenido para que la fila de las 3 áreas conserve el espacio en 960 dp de alto. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/card_glass"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="0dp"
+    app:rippleColor="@color/ripple_light"
+    app:strokeColor="@color/border_subtle"
+    app:strokeWidth="@dimen/stroke_hair">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/gap_m">
+
+        <FrameLayout
+            android:id="@+id/iconBox"
+            android:layout_width="@dimen/btn_icon"
+            android:layout_height="@dimen/btn_icon"
+            android:background="@drawable/bg_icon_box_red">
+
+            <ImageView
+                android:id="@+id/icon"
+                android:layout_width="@dimen/icon_inline"
+                android:layout_height="@dimen/icon_inline"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_school" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_l"
+            android:layout_marginEnd="@dimen/gap_m"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/kicker"
+                style="@style/Text.Kicker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/title"
+                style="@style/Text.Cta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_xs"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_body" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/icon_arrow"
+            android:layout_height="@dimen/icon_arrow"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_arrow_right"
+            app:tint="@color/text_primary" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

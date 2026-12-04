@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/topBar"
+        layout="@layout/view_top_bar" />
+
+    <TextView
+        style="@style/Text.Kicker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/gap_xl"
+        android:text="@string/explorer_kicker" />
+
+    <TextView
+        style="@style/Text.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/gap_s"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:text="@string/explorer_title" />
+
+    <!-- 3 áreas de investigación -->
+    <LinearLayout
+        android:id="@+id/rowAreas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/gap_xl"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:layout_weight="1.7"
+        android:orientation="horizontal" />
+
+    <!-- Temas extra del paquete: filas compactas (alto fijo) para dejar el alto a las áreas -->
+    <LinearLayout
+        android:id="@+id/rowMore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/gap_l"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:layout_marginBottom="@dimen/subtitle_reserved"
+        android:orientation="horizontal" />
+</LinearLayout>

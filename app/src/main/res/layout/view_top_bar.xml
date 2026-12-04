@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/topbar_h"
+    android:background="@drawable/bg_topbar"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margin_screen"
+    android:paddingEnd="@dimen/margin_screen">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBack"
+        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+        android:layout_width="@dimen/btn_icon"
+        android:layout_height="@dimen/btn_icon"
+        android:layout_marginEnd="@dimen/gap_l"
+        android:contentDescription="@string/cd_back"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:visibility="gone"
+        app:backgroundTint="@color/icon_button_bg"
+        app:cornerRadius="@dimen/btn_icon_radius"
+        app:icon="@drawable/ic_arrow_back"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="@dimen/icon_button_glyph"
+        app:iconTint="@color/text_primary"
+        app:rippleColor="@color/ripple_light"
+        app:strokeColor="@color/border_subtle"
+        app:strokeWidth="@dimen/stroke_hair" />
+
+    <include
+        android:id="@+id/brand"
+        layout="@layout/view_brand" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <include
+        android:id="@+id/status"
+        layout="@layout/view_status_pill" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSettings"
+        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+        android:layout_width="@dimen/btn_icon"
+        android:layout_height="@dimen/btn_icon"
+        android:layout_marginStart="@dimen/gap_m"
+        android:contentDescription="@string/cd_settings"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:visibility="gone"
+        app:backgroundTint="@color/icon_button_bg"
+        app:cornerRadius="@dimen/btn_icon_radius"
+        app:icon="@drawable/ic_settings"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="@dimen/icon_button_glyph"
+        app:iconTint="@color/text_secondary"
+        app:rippleColor="@color/ripple_light"
+        app:strokeColor="@color/border_subtle"
+        app:strokeWidth="@dimen/stroke_hair" />
+</LinearLayout>

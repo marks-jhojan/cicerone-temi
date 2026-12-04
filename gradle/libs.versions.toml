@@ -1,6 +1,6 @@
 # Versiones fijadas a propósito (no actualizar sin probar en el Temi):
-# - AGP 8.7.3 + Gradle 8.11.1 + JDK 17  -> estable y dentro de "Plugin 8.x" del enunciado.
-# - temiSdk 1.134.1 es la del enunciado. Subir a 1.138.0 solo si el launcher del robot es >= 138.
+# - AGP 8.7.3 + Gradle 8.11.1 + JDK 17  -> estable y compatible con el SDK de Temi.
+# - temiSdk 1.134.1 es la versión probada en el robot. Subir a 1.138.0 solo si el launcher del robot es >= 138.
 [versions]
 agp = "8.7.3"
 kotlin = "2.0.21"
@@ -18,7 +18,7 @@ lottie = "6.5.2"
 # Reconocimiento de voz offline (oct 28): vosk-android + JNA como AAR (el JAR de JNA no trae .so de Android)
 vosk = "0.3.47"
 jna = "5.13.0"
-# Búsqueda semántica local (Fase B, 10 nov): modelo de embeddings ONNX INT8 en el robot
+# Búsqueda semántica local (10 nov): modelo de embeddings ONNX INT8 en el robot
 onnxruntime = "1.20.0"
 junit = "4.13.2"
 
