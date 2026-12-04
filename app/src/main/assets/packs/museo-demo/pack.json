@@ -1,0 +1,30 @@
+{
+  "id": "museo-demo",
+  "version": "1.0",
+  "descripcion": "Paquete de ejemplo: un museo de ciencia INVENTADO para mostrar el motor. Ningún dato corresponde a un lugar real; las coordenadas solo sirven para que el clima funcione en las demostraciones.",
+  "nombre": "Museo Interactivo de Ciencia Aurora",
+  "nombre_corto": "el Museo Aurora",
+  "persona": {"nombre": "Cicerone", "creador": "Jhojan Jiménez", "idioma": "español"},
+  "lugar": {
+    "ciudad": "Valle Alto",
+    "latitud": -2.90,
+    "longitud": -79.00,
+    "zona_horaria": "America/Guayaquil",
+    "clima_tipico": {
+      "texto": "En Valle Alto el clima suele ser templado, de 10 a 20 °C durante el día; una chaqueta ligera nunca está de más.",
+      "voz": "En Valle Alto el clima suele ser templado, de diez a veinte grados durante el día; una chaqueta ligera nunca está de más."
+    }
+  },
+  "horario": [
+    {"dias": ["mar", "mie", "jue", "vie"], "abre": "09:00", "cierra": "17:30"},
+    {"dias": ["sab", "dom"], "abre": "10:00", "cierra": "18:00"}
+  ],
+  "acento": "cian",
+  "claves_lugar": ["museo", "aurora"],
+  "sugerencias": [
+    "¿Dónde queda el planetario?",
+    "¿Cuánto cuesta la entrada?",
+    "¿Qué hay en el Taller de Robótica?",
+    "¿Está abierto ahora?"
+  ]
+}

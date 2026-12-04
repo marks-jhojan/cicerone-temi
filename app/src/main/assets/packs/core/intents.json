@@ -1,0 +1,19 @@
+{
+  "version": "2026-12-03",
+  "descripcion": "Intenciones genéricas que se suman a las del paquete: cortesía, sobre el robot y «fuera de dominio» (lo que el asistente no debe intentar responder). Ejemplos escritos como los transcribe Vosk: minúsculas y sin signos.",
+  "intenciones": [
+    {"id": "saludo", "titulo": "saludo", "accion": {"tipo": "dato", "destino": "saludo"},
+     "ejemplos": ["hola", "buenos días", "buenas tardes", "buenas noches", "hola qué tal", "hola cómo te va", "qué más", "saludos"]},
+    {"id": "despedida", "titulo": "despedida", "accion": {"tipo": "dato", "destino": "despedida"},
+     "ejemplos": ["gracias", "muchas gracias", "adiós", "chao", "hasta luego", "nos vemos", "me voy ya", "gracias por todo"]},
+    {"id": "quien_eres", "titulo": "quién soy", "accion": {"tipo": "dato", "destino": "quien_eres"},
+     "ejemplos": ["quién eres", "cómo te llamas", "cuál es tu nombre", "qué eres tú", "eres un robot", "preséntate", "con quién hablo", "qué clase de robot eres"]},
+    {"id": "ayuda", "titulo": "qué puedo hacer", "accion": {"tipo": "dato", "destino": "ayuda"},
+     "ejemplos": ["qué puedes hacer", "en qué me ayudas", "qué sabes hacer", "cómo funciona esto", "qué te puedo preguntar", "para qué sirves", "ayúdame", "no sé qué preguntar"]},
+    {"id": "fuera_de_dominio", "titulo": "otro tema", "accion": {"tipo": "fuera"},
+     "ejemplos": ["quién ganó el mundial", "cuánto es dos más dos", "cuál es la capital de francia", "recomiéndame una película",
+       "qué opinas del presidente", "cómo se hace un pastel", "cuál es el mejor celular", "cuéntame de la segunda guerra mundial",
+       "cómo está el dólar hoy", "quién es el cantante más famoso", "qué equipo de fútbol es mejor", "cómo bajo de peso",
+       "dónde compro zapatos baratos", "traduce esto al inglés", "cuál es el sentido de la vida", "qué carro me compro"]}
+  ]
+}

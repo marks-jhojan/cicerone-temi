@@ -1,0 +1,17 @@
+{
+  "descripcion": "Respuestas genéricas sobre el robot y la conversación. Un paquete puede reemplazar cualquiera con el mismo id. Plantillas: {robot}, {lugar}, {lugar_corto}, {ciudad}, {creador}.",
+  "datos": [
+    {"id": "quien_eres", "texto": "Soy {robot}, el robot anfitrión de {lugar}. Te cuento qué hay aquí y te indico cómo llegar a cada zona."},
+    {"id": "ayuda", "texto": "Puedes preguntarme qué es {lugar_corto}, cómo llegar a cada zona, el horario, el contacto, la hora o el clima."},
+    {"id": "saludo", "texto": "¡Hola! ¿Qué te gustaría saber de {lugar_corto}?"},
+    {"id": "despedida", "texto": "¡Con gusto! Gracias por tu visita, vuelve cuando quieras."},
+    {"id": "fuera_de_alcance", "texto": "Esa pregunta todavía no la sé responder. Puedo ayudarte con lo que hay en {lugar_corto}, cómo llegar a cada zona, el horario y el contacto."},
+    {"id": "no_escuche", "texto": "No alcancé a escucharte. Toca el micrófono o di «Hola robot» y vuelve a preguntarme.", "voz": "No alcancé a escucharte. Toca el micrófono o di hola robot y vuelve a preguntarme."},
+    {"id": "fuera_del_mapa", "texto": "Ese lugar no está en mi croquis. El personal puede indicarte cómo llegar."},
+    {"id": "estado", "texto": "¡Muy bien, gracias! Me alegra recibirte. ¿En qué te puedo ayudar?"},
+    {"id": "edad", "texto": "No tengo edad como las personas: soy un robot. Lo que sí tengo es muchas ganas de ayudarte."},
+    {"id": "creador", "texto": "Mi programa lo creó {creador}. El robot es un Temi, un robot de servicio con pantalla, cámaras y sensores."},
+    {"id": "inteligente", "texto": "Entiendo tus preguntas con un modelo de lenguaje que funciona dentro de mí, sin internet. No lo sé todo, pero sé bastante de {lugar_corto}."},
+    {"id": "idioma", "texto": "Hablo español. Pregúntame lo que quieras sobre {lugar_corto}."}
+  ]
+}

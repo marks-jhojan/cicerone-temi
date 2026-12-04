@@ -1,0 +1,94 @@
+texto,esperada,origen
+cómo hago para llegar al planetario,ubicacion:universo,sintetica
+en qué lado está la sala de las estrellas,ubicacion:universo,sintetica
+me indicas dónde ver el telescopio,ubicacion:universo,sintetica
+dónde es lo del espacio,ubicacion:universo,sintetica
+dónde quedan los robots,ubicacion:robotica,sintetica
+cómo llego a la sala donde dibujan retratos,ubicacion:robotica,sintetica
+para ir a robótica por dónde camino,ubicacion:robotica,sintetica
+indícame el taller de robots,ubicacion:robotica,sintetica
+cómo llego a la sala de la luz,ubicacion:luz,sintetica
+dónde queda el cuarto oscuro,ubicacion:luz,sintetica
+por dónde es lo del sonido,ubicacion:luz,sintetica
+en qué lugar está la sala de ondas,ubicacion:luz,sintetica
+dónde venden café,ubicacion:cafeteria,sintetica
+para ir a comer por dónde voy,ubicacion:cafeteria,sintetica
+indícame la cafetería por favor,ubicacion:cafeteria,sintetica
+dónde está el lugar de la comida,ubicacion:cafeteria,sintetica
+por dónde es la salida del museo,ubicacion:entrada,sintetica
+cómo regreso a la puerta,ubicacion:entrada,sintetica
+dónde pago la entrada,ubicacion:entrada,sintetica
+quiero salir,ubicacion:entrada,sintetica
+qué se puede ver de los planetas,tema:universo,sintetica
+qué tienen sobre el cielo y las estrellas,tema:universo,sintetica
+qué hay que ver en astronomía,tema:universo,sintetica
+qué hay en la sala de robots,tema:robotica,sintetica
+qué puedo hacer con los robots,tema:robotica,sintetica
+cuéntame qué hay de robótica,tema:robotica,sintetica
+qué hay sobre la luz,tema:luz,sintetica
+qué experimentos de sonido hay,tema:luz,sintetica
+cuéntame de la sala de luz y sonido,tema:luz,sintetica
+traigo un grupo de estudiantes cómo hago,tema:visitas,sintetica
+puedo reservar una visita para mi colegio,tema:visitas,sintetica
+hay recorridos con guía para escuelas,tema:visitas,sintetica
+mi hijo puede hacer un taller,tema:talleres,sintetica
+qué talleres tienen el fin de semana,tema:talleres,sintetica
+hay actividades para niños los sábados,tema:talleres,sintetica
+a qué hora abre el museo,horario,sintetica
+cuál es el horario de atención,horario,sintetica
+qué días está abierto el museo,horario,sintetica
+hasta qué hora atienden los sábados,horario,sintetica
+está abierto en este momento,abierto,sintetica
+ya está cerrado el museo,abierto,sintetica
+puedo pasar ahora mismo,abierto,sintetica
+cómo puedo contactar al museo,contacto,sintetica
+cuál es su correo electrónico,contacto,sintetica
+a dónde escribo para preguntar,contacto,sintetica
+qué es esto,sobre_lugar,sintetica
+de qué es este museo,sobre_lugar,sintetica
+qué hay en este museo,sobre_lugar,sintetica
+cuánto hay que pagar para entrar,dato:entradas,sintetica
+cuánto es la entrada para niños,dato:entradas,sintetica
+los estudiantes pagan menos,dato:entradas,sintetica
+cuándo es la próxima función del planetario,dato:planetario,sintetica
+qué pasan en el domo,dato:planetario,sintetica
+cuánto dura el show del planetario,dato:planetario,sintetica
+qué es esa bola que se mueve sola,dato:pendulo,sintetica
+qué demuestra el péndulo grande,dato:pendulo,sintetica
+por qué gira el péndulo,dato:pendulo,sintetica
+el brazo me puede dibujar,dato:brazo_dibujante,sintetica
+cómo funciona el robot que hace retratos,dato:brazo_dibujante,sintetica
+cuánto tarda el retrato,dato:brazo_dibujante,sintetica
+puedo tomar fotografías,dato:fotos,sintetica
+está permitido grabar en el museo,dato:fotos,sintetica
+se puede usar el flash del celular,dato:fotos,sintetica
+hay acceso para silla de ruedas,dato:accesibilidad,sintetica
+puedo entrar con la coche del bebé,dato:accesibilidad,sintetica
+el museo tiene gradas,dato:accesibilidad,sintetica
+dónde puedo comprar un jugo,dato:cafeteria_info,sintetica
+se puede comer dentro de las salas,dato:cafeteria_info,sintetica
+tienen algo para comer,dato:cafeteria_info,sintetica
+hola buenas,saludo,sintetica
+buenas tardes robot,saludo,sintetica
+muchas gracias por la ayuda,despedida,sintetica
+chao hasta pronto,despedida,sintetica
+cómo te llamas tú,quien_eres,sintetica
+quién eres robot,quien_eres,sintetica
+qué cosas sabes,ayuda,sintetica
+en qué me puedes ayudar,ayuda,sintetica
+quién es el presidente de estados unidos,fuera,sintetica
+cuánto es diez por diez,fuera,sintetica
+cuál es la capital de japón,fuera,sintetica
+recomiéndame una serie,fuera,sintetica
+qué equipo ganó ayer,fuera,sintetica
+cómo se hace una torta de chocolate,fuera,sintetica
+cuál es el mejor teléfono,fuera,sintetica
+qué opinas de la política,fuera,sintetica
+cuánto está el euro,fuera,sintetica
+quién canta esa canción,fuera,sintetica
+cómo bajo de peso rápido,fuera,sintetica
+dónde compro ropa barata,fuera,sintetica
+cuéntame un chisme,fuera,sintetica
+traduce hola al francés,fuera,sintetica
+qué carro es mejor,fuera,sintetica
+cuál es tu color favorito,fuera,sintetica

@@ -160,7 +160,7 @@ data class SiteMap(
 }
 
 /** Colores de acento disponibles para un paquete (la UI los traduce a recursos de color). */
-enum class Accent(val json: String) { CYAN("cian"), GREEN("verde"), RED("rojo"), RUBY("rubi"), NEUTRAL("neutro") }
+enum class Accent(val json: String) { CYAN("cian"), GREEN("verde"), PRIMARY("primario"), RUBY("rubi"), NEUTRAL("neutro") }
 
 /** Animaciones de la cabecera de un tema (las dibuja ui/view/AreaAnimationView). */
 enum class Anim(val json: String) {

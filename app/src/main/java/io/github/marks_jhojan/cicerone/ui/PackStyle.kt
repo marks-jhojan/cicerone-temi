@@ -12,7 +12,7 @@ val Accent.color: Int
     get() = when (this) {
         Accent.CYAN -> R.color.accent_cyan
         Accent.GREEN -> R.color.accent_green
-        Accent.RED -> R.color.brand_primary
+        Accent.PRIMARY -> R.color.brand_primary
         Accent.RUBY -> R.color.ruby
         Accent.NEUTRAL -> R.color.text_secondary
     }

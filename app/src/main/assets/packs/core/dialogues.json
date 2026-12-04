@@ -1,0 +1,21 @@
+{
+  "descripcion": "Guion genérico del robot. Un paquete puede reemplazar cualquier línea o los saludos. Máximo ~25 s de voz por línea, una idea por frase, sin siglas que el TTS deletree.",
+  "saludos": [
+    "¡Hola! Bienvenido a {lugar}. Toca una opción para comenzar.",
+    "¡Qué bueno verte! Soy {robot}, tu anfitrión. ¿Qué quieres conocer hoy?",
+    "Hola, soy {robot}. Puedo contarte qué hay en {lugar_corto} o indicarte cómo llegar a cada zona.",
+    "¡Bienvenido! Toca la pantalla o di hola robot, y te ayudo a recorrer {lugar_corto}."
+  ],
+  "inclinacion_saludo": 25,
+  "inclinacion_respuesta": 30,
+  "inclinacion_reposo": 0,
+  "lineas": {
+    "abrir_explorador": {"texto": "Estas son las áreas de {lugar_corto}. Toca una para conocerla.", "inclinacion": 30},
+    "abrir_direcciones": {"texto": "¿A dónde quieres ir? Elige un destino y te muestro el camino.", "inclinacion": 20},
+    "abrir_chat": {"texto": "Toca el micrófono o di hola robot, y pregúntame lo que quieras sobre {lugar_corto}.", "inclinacion": 25},
+    "chat_sin_servidor": {"texto": "El modo en línea todavía no está configurado. Igual puedo responderte las preguntas frecuentes.", "inclinacion": 25},
+    "chat_pensando": {"texto": "Déjame pensarlo un momento.", "inclinacion": 25},
+    "chat_error": {"texto": "No pude comunicarme con el servidor. Puedes seguir explorando desde el menú.", "inclinacion": 25},
+    "prueba_voz": {"texto": "Prueba de voz. Si me escuchas, la aplicación está conectada con el robot.", "inclinacion": 0}
+  }
+}

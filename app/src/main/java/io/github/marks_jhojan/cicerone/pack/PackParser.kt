@@ -139,13 +139,21 @@ object PackParser {
         lines = core?.lines.orEmpty() + pack?.lines.orEmpty(),
     )
 
-    /** Junta la lista [key] de core y del paquete; los demás campos salen del paquete (o de core). */
+    /**
+     * Junta la lista [key] de core y del paquete; un elemento del paquete con el mismo «id» que uno de
+     * core lo reemplaza en su lugar. Los demás campos salen del paquete (o de core).
+     */
     private fun mergeList(core: JsonObject?, pack: JsonObject?, key: String, keepFrom: String): JsonObject? {
         if (core == null && pack == null) return null
         val out = (pack ?: core)!!.deepCopy()
         if (!out.has(keepFrom) && core?.has(keepFrom) == true) out.add(keepFrom, core.get(keepFrom))
+        fun id(e: JsonElement) = (e as? JsonObject)?.get("id")?.takeIf { it.isJsonPrimitive }?.asString
+        val packItems = (pack?.get(key) as? JsonArray)?.toList().orEmpty()
+        val byId = packItems.mapNotNull { e -> id(e)?.let { it to e } }.toMap()
         val all = JsonArray()
-        listOf(core, pack).forEach { o -> o?.getAsJsonArray(key)?.forEach { all.add(it) } }
+        (core?.get(key) as? JsonArray)?.forEach { e -> all.add(id(e)?.let { byId[it] } ?: e) }
+        val used = (core?.get(key) as? JsonArray)?.mapNotNull { id(it) }?.toSet().orEmpty()
+        packItems.filter { id(it) !in used }.forEach { all.add(it) }
         out.add(key, all)
         return out
     }

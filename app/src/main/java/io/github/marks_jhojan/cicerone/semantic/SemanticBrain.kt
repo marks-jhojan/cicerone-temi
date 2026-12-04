@@ -85,12 +85,12 @@ class SemanticBrain(context: Context) {
         val pack = Content.pack
         kbSource = pack?.let { "paquete ${it.meta.id} v${it.meta.version}" } ?: "sin paquete"
         val facts = pack?.facts?.keys.orEmpty()
+        val zones = pack?.map?.destinations?.map { it.zoneId }?.toSet().orEmpty()
+        val topics = pack?.topics?.map { it.id }?.toSet().orEmpty()
         kbBytes = (pack?.intentsJson ?: "{}").toByteArray(Charsets.UTF_8)
         kb = runCatching {
             KnowledgeBase.parse(
-                String(kbBytes, Charsets.UTF_8), facts,
-                zones = pack?.map?.destinations?.map { it.zoneId }?.toSet().orEmpty(),
-                topics = pack?.topics?.map { it.id }?.toSet().orEmpty(),
+                String(kbBytes, Charsets.UTF_8), facts, zones, topics,
             )
         }.getOrElse { e ->
             Log.e(TAG, "No se pudieron leer las intenciones ($kbSource)", e)
@@ -101,7 +101,7 @@ class SemanticBrain(context: Context) {
         if (kb.warnings.isNotEmpty()) Log.w(TAG, "Intenciones: ${kb.warnings.joinToString("; ")}")
 
         faqBytes = (pack?.faqJson ?: "{}").toByteArray(Charsets.UTF_8)
-        faq = runCatching { FaqBase.parse(String(faqBytes, Charsets.UTF_8), facts) }.getOrElse { e ->
+        faq = runCatching { FaqBase.parse(String(faqBytes, Charsets.UTF_8), facts, zones, topics) }.getOrElse { e ->
             Log.e(TAG, "No se pudieron leer las preguntas frecuentes", e)
             FaqBase.parse("{}", emptySet())
         }

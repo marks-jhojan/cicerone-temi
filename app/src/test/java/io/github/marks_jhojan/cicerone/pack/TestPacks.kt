@@ -62,7 +62,7 @@ object TestPacks {
               {"id": "musica", "grupo": "area", "etiqueta": "ÁREA 1", "titulo": "Música", "resumen": "Sala de música.",
                "secciones": [{"titulo": "Qué hay", "items": ["Piano"]}],
                "voz": {"texto": "En música hay un piano.", "inclinacion": 20},
-               "animacion": "circuito", "acento": "rojo", "icono": "chip", "meta": "PIANO", "claves": ["musica"]},
+               "animacion": "circuito", "acento": "primario", "icono": "chip", "meta": "PIANO", "claves": ["musica"]},
               {"id": "talleres", "grupo": "extra", "titulo": "Talleres", "resumen": "Talleres.",
                "voz": "Hay talleres cada sábado."}
             ]}
@@ -71,7 +71,7 @@ object TestPacks {
             {"aspecto": 1.5, "contorno": [[0,0],[1,0],[1,1],[0,1]], "puerta": [0.4, 0.6],
              "robot": [0.5, 0.9], "base_carga": [0.1, 0.1], "zona_robot": "entrada",
              "zonas": [
-               {"id": "sala", "nombre": "Sala de Música", "rect": [0.0, 0.0, 0.5, 0.5], "acento": "rojo", "claves": ["sala de musica", "musica"]},
+               {"id": "sala", "nombre": "Sala de Música", "rect": [0.0, 0.0, 0.5, 0.5], "acento": "primario", "claves": ["sala de musica", "musica"]},
                {"id": "pasillo", "nombre": "Pasillo", "rect": [0.45, 0.5, 0.55, 1.0], "acento": "neutro", "destino": false},
                {"id": "entrada", "nombre": "Entrada", "rect": [0.4, 0.85, 0.6, 1.0], "claves": ["entrada", "salida"]}
              ],

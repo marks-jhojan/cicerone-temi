@@ -1,0 +1,9 @@
+{
+  "descripcion": "Correcciones del dictado de Vosk (small-es-0.42) para nombres que el modelo no conoce. Expresión regular sobre la pregunta en minúsculas → reemplazo. Agrega solo errores vistos en el log (adb logcat -s CiceroneVoice).",
+  "correcciones": [
+    {"patron": "\\b(teremin|terremin|teremín|terremín|tere min)\\b", "reemplazo": "theremin"},
+    {"patron": "\\b(fucó|fuco|fucault|fu co)\\b", "reemplazo": "foucault"},
+    {"patron": "\\bauro ra\\b", "reemplazo": "aurora"},
+    {"patron": "\\bplaneta rio\\b", "reemplazo": "planetario"}
+  ]
+}

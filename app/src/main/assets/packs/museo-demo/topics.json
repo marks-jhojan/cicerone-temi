@@ -1,0 +1,58 @@
+{
+  "descripcion": "Contenidos del Explorador. grupo «area» = tarjetas grandes; «extra» = filas debajo. animacion: brazo | red_neuronal | circuito | orbitas | cadena. icono: robot | cerebro | chip | escuela | manos | mapa | chat. La «voz» se dice al abrir el tema (máximo ~25 s).",
+  "temas": [
+    {
+      "id": "universo", "grupo": "area", "etiqueta": "SALA 1", "titulo": "Sala del Universo",
+      "resumen": "Planetario, telescopio y el péndulo de Foucault: del cielo de esta noche al movimiento de la Tierra.",
+      "secciones": [
+        {"titulo": "Qué puedes hacer", "items": ["Ver una función del planetario (cada hora en punto)", "Mirar la Luna y Saturno por el telescopio", "Comprobar que la Tierra gira con el péndulo"]},
+        {"titulo": "Para curiosos", "items": ["El domo mide 8 metros", "El péndulo pesa 28 kilos", "La luz de Saturno tarda más de una hora en llegar"]}
+      ],
+      "voz": {"texto": "En la Sala del Universo puedes ver el cielo de esta noche en el planetario, mirar la Luna por el telescopio y comprobar con el péndulo que la Tierra gira.", "inclinacion": 20},
+      "animacion": "orbitas", "acento": "cian", "icono": "mapa", "meta": "PLANETARIO · TELESCOPIO · PÉNDULO",
+      "claves": ["universo", "astronomia", "planetas"]
+    },
+    {
+      "id": "robotica", "grupo": "area", "etiqueta": "SALA 2", "titulo": "Taller de Robótica",
+      "resumen": "Robots que dibujan, que siguen líneas y que puedes programar tú mismo con bloques.",
+      "secciones": [
+        {"titulo": "Qué puedes hacer", "items": ["Pedirle tu retrato al brazo que dibuja", "Programar un robot seguidor de línea", "Comparar sensores: ultrasonido, infrarrojo y cámara"]},
+        {"titulo": "Para curiosos", "items": ["El brazo tiene 6 articulaciones", "Un robot seguidor corrige su rumbo cientos de veces por segundo"]}
+      ],
+      "voz": {"texto": "En el Taller de Robótica hay un brazo que dibuja tu retrato y robots que puedes programar tú mismo, con bloques de colores.", "inclinacion": 20},
+      "animacion": "brazo", "acento": "primario", "icono": "robot", "meta": "BRAZO · SENSORES · PROGRAMACIÓN",
+      "claves": ["robotica", "robots", "programar"]
+    },
+    {
+      "id": "luz", "grupo": "area", "etiqueta": "SALA 3", "titulo": "Laboratorio de Luz y Sonido",
+      "resumen": "La cámara oscura, un theremin y una pared de ondas para ver cómo viajan la luz y el sonido.",
+      "secciones": [
+        {"titulo": "Qué puedes hacer", "items": ["Entrar en la cámara oscura", "Tocar el theremin sin tocarlo", "Ver tu voz convertida en una onda"]},
+        {"titulo": "Para curiosos", "items": ["El sonido viaja a unos 340 metros por segundo", "La luz es casi un millón de veces más rápida"]}
+      ],
+      "voz": {"texto": "En el Laboratorio de Luz y Sonido puedes entrar a la cámara oscura, tocar un instrumento sin tocarlo y ver tu propia voz convertida en una onda.", "inclinacion": 20},
+      "animacion": "circuito", "acento": "verde", "icono": "chip", "meta": "ÓPTICA · ONDAS · MÚSICA",
+      "claves": ["luz y sonido", "optica", "ondas", "sonido"]
+    },
+    {
+      "id": "visitas", "grupo": "extra", "etiqueta": "GRUPOS", "titulo": "Visitas escolares",
+      "resumen": "Recorridos guiados para escuelas y colegios, con reserva previa.",
+      "secciones": [
+        {"titulo": "Cómo reservar", "items": ["Escribe al correo del museo con dos semanas de anticipación", "Grupos de hasta 35 estudiantes", "Duración: dos horas con una función del planetario"]}
+      ],
+      "voz": {"texto": "Recibimos grupos escolares con reserva previa: escribe al correo del museo con dos semanas de anticipación y te armamos un recorrido guiado.", "inclinacion": 20},
+      "animacion": "cadena", "acento": "rubi", "icono": "escuela", "meta": "RESERVA PREVIA",
+      "claves": ["escuela", "colegio", "excursion", "visita guiada", "grupo"]
+    },
+    {
+      "id": "talleres", "grupo": "extra", "etiqueta": "FINES DE SEMANA", "titulo": "Talleres",
+      "resumen": "Talleres cortos los sábados y domingos: cohetes de agua, circuitos con plastilina y programación para niños.",
+      "secciones": [
+        {"titulo": "Horario", "items": ["Sábados y domingos a las 11:00 y a las 15:00", "Cupo de 20 personas, se inscribe en la boletería"]}
+      ],
+      "voz": {"texto": "Los sábados y domingos hay talleres cortos de cohetes de agua, circuitos y programación. Te inscribes en la boletería, junto a la entrada.", "inclinacion": 20},
+      "animacion": "red_neuronal", "acento": "cian", "icono": "manos", "meta": "SÁB · DOM",
+      "claves": ["taller", "actividades", "cohete"]
+    }
+  ]
+}

@@ -134,6 +134,8 @@ class FaqBase private constructor(
             }
             KnowledgeBase.TYPE_FACT -> LocalBrain.factOrNull(a.target.orEmpty(), intent)
             KnowledgeBase.TYPE_DYNAMIC -> LocalBrain.dynamicOrNull(a.target.orEmpty(), intent)
+            KnowledgeBase.TYPE_ROUTE -> LocalBrain.route(a.target.orEmpty(), intent)
+            KnowledgeBase.TYPE_TOPIC -> LocalBrain.topicOrNull(a.target.orEmpty(), intent)
             else -> null
         } ?: return null
         return if (item.tilt != null) base.copy(tilt = item.tilt) else base
@@ -145,6 +147,9 @@ class FaqBase private constructor(
 
     companion object {
         const val INTENT_PREFIX = "faq:"
+        private val FAQ_ACTIONS = setOf(
+            KnowledgeBase.TYPE_FACT, KnowledgeBase.TYPE_DYNAMIC, KnowledgeBase.TYPE_ROUTE, KnowledgeBase.TYPE_TOPIC,
+        )
         const val DEFAULT_MIN = 0.92f
         const val DEFAULT_STRONG = 1.05f
         const val DEFAULT_LEX_WEIGHT = 0.3f
@@ -162,8 +167,8 @@ class FaqBase private constructor(
             return s.split(' ').filter { it.length > 2 && it !in STOP }
         }
 
-        /** [facts]: ids de los datos del paquete activo (acción «dato»). */
-        fun parse(json: String, facts: Set<String>): FaqBase {
+        /** Valida las acciones contra el paquete activo: datos, zonas con destino y temas. */
+        fun parse(json: String, facts: Set<String>, zones: Set<String> = emptySet(), topics: Set<String> = emptySet()): FaqBase {
             val raw = Gson().fromJson(json, Raw::class.java) ?: Raw()
             val warnings = ArrayList<String>()
             val seen = HashSet<String>()
@@ -178,8 +183,9 @@ class FaqBase private constructor(
                         "dato desconocido: ${a.target}"
                     a != null && a.type == KnowledgeBase.TYPE_DYNAMIC && a.target !in KnowledgeBase.DYNAMIC_TARGETS ->
                         "dato dinámico desconocido: ${a.target}"
-                    a != null && a.type != KnowledgeBase.TYPE_FACT && a.type != KnowledgeBase.TYPE_DYNAMIC ->
-                        "acción no admitida: ${a.type}"
+                    a != null && a.type == KnowledgeBase.TYPE_ROUTE && a.target !in zones -> "ruta desconocida: ${a.target}"
+                    a != null && a.type == KnowledgeBase.TYPE_TOPIC && a.target !in topics -> "tema desconocido: ${a.target}"
+                    a != null && a.type !in FAQ_ACTIONS -> "acción no admitida: ${a.type}"
                     else -> null
                 }
                 if (problem != null) warnings += "${i.id.ifBlank { "?" }}: $problem"

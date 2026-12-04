@@ -1,0 +1,390 @@
+{
+  "version": "2026-12-03",
+  "descripcion": "Intenciones del asistente semántico para el museo (inventado). Los ids siguen la convención de las reglas: ubicacion:<zona>, tema:<id>, dato:<id> para datos con claves, y el id del dato para los generales (horario, contacto, sobre_lugar). Ejemplos como los transcribe Vosk: minúsculas, sin signos, frases cortas.",
+  "calibracion": {
+    "modelo": "paraphrase-multilingual-MiniLM-L12-v2 (ONNX INT8) + regresión logística",
+    "tau": 0.27,
+    "delta": 0.06,
+    "estado": "tools/calibrate.py con 93 frases sintéticas: exactitud 95.3%, cobertura 83.1%, falsas aceptaciones 0.0% (FAR <= 5% y exactitud >= 95%). Recalibrar con frases reales de Vosk."
+  },
+  "intenciones": [
+    {
+      "id": "ubicacion:universo",
+      "titulo": "cómo llegar a la Sala del Universo",
+      "accion": {
+        "tipo": "ruta",
+        "destino": "universo"
+      },
+      "ejemplos": [
+        "dónde queda la sala del universo",
+        "cómo llego al planetario",
+        "por dónde se va al planetario",
+        "quiero ir a ver las estrellas",
+        "dónde está el péndulo",
+        "en qué parte está el telescopio",
+        "llévame a la sala del universo",
+        "para dónde queda astronomía"
+      ]
+    },
+    {
+      "id": "ubicacion:robotica",
+      "titulo": "cómo llegar al Taller de Robótica",
+      "accion": {
+        "tipo": "ruta",
+        "destino": "robotica"
+      },
+      "ejemplos": [
+        "dónde queda el taller de robótica",
+        "cómo llego a donde están los robots",
+        "por dónde es robótica",
+        "dónde está el brazo que dibuja",
+        "quiero ir a ver los robots",
+        "en qué parte programan robots",
+        "llévame al taller de robótica",
+        "para dónde queda la sala de robots"
+      ]
+    },
+    {
+      "id": "ubicacion:luz",
+      "titulo": "cómo llegar a Luz y Sonido",
+      "accion": {
+        "tipo": "ruta",
+        "destino": "luz"
+      },
+      "ejemplos": [
+        "dónde queda luz y sonido",
+        "cómo llego a la cámara oscura",
+        "dónde está el theremin",
+        "por dónde es el laboratorio de luz",
+        "quiero ir a la sala de sonido",
+        "en qué parte está la pared de ondas",
+        "llévame a luz y sonido",
+        "dónde está el instrumento raro"
+      ]
+    },
+    {
+      "id": "ubicacion:cafeteria",
+      "titulo": "cómo llegar a la cafetería",
+      "accion": {
+        "tipo": "ruta",
+        "destino": "cafeteria"
+      },
+      "ejemplos": [
+        "dónde queda la cafetería",
+        "cómo llego al café",
+        "por dónde está la cafetería",
+        "dónde puedo tomar un café",
+        "llévame a la cafetería",
+        "en qué parte venden comida",
+        "dónde compro algo de tomar",
+        "para dónde queda el café"
+      ]
+    },
+    {
+      "id": "ubicacion:entrada",
+      "titulo": "cómo volver a la entrada",
+      "accion": {
+        "tipo": "ruta",
+        "destino": "entrada"
+      },
+      "ejemplos": [
+        "dónde está la salida",
+        "por dónde salgo",
+        "cómo vuelvo a la entrada",
+        "dónde queda la boletería",
+        "dónde estoy ahorita",
+        "dónde compro las entradas",
+        "cómo salgo del museo",
+        "dónde está la puerta"
+      ]
+    },
+    {
+      "id": "tema:universo",
+      "titulo": "qué hay en la Sala del Universo",
+      "accion": {
+        "tipo": "tema",
+        "destino": "universo"
+      },
+      "ejemplos": [
+        "qué hay en la sala del universo",
+        "qué puedo ver de astronomía",
+        "qué se hace en el planetario",
+        "cuéntame de la sala del universo",
+        "qué tiene la sala de las estrellas",
+        "háblame del espacio",
+        "qué muestran sobre los planetas",
+        "qué hay de astronomía"
+      ]
+    },
+    {
+      "id": "tema:robotica",
+      "titulo": "qué hay en el Taller de Robótica",
+      "accion": {
+        "tipo": "tema",
+        "destino": "robotica"
+      },
+      "ejemplos": [
+        "qué hay en el taller de robótica",
+        "qué hacen los robots",
+        "puedo programar un robot",
+        "cuéntame del taller de robótica",
+        "qué robots tienen",
+        "háblame de la robótica",
+        "qué se aprende de robots",
+        "qué actividades hay con robots"
+      ]
+    },
+    {
+      "id": "tema:luz",
+      "titulo": "qué hay en Luz y Sonido",
+      "accion": {
+        "tipo": "tema",
+        "destino": "luz"
+      },
+      "ejemplos": [
+        "qué hay en luz y sonido",
+        "qué experimentos de luz tienen",
+        "cuéntame del laboratorio de luz y sonido",
+        "qué puedo hacer con el sonido",
+        "háblame de la óptica",
+        "qué hay de ondas",
+        "qué se ve en la sala de luz",
+        "qué muestran del sonido"
+      ]
+    },
+    {
+      "id": "tema:visitas",
+      "titulo": "visitas escolares",
+      "accion": {
+        "tipo": "tema",
+        "destino": "visitas"
+      },
+      "ejemplos": [
+        "puedo venir con mi escuela",
+        "hacen visitas guiadas",
+        "cómo reservo para un grupo de estudiantes",
+        "reciben colegios",
+        "quiero traer a mis alumnos",
+        "cómo organizo una excursión",
+        "tienen recorridos para grupos",
+        "cuántos estudiantes pueden venir"
+      ]
+    },
+    {
+      "id": "tema:talleres",
+      "titulo": "talleres de fin de semana",
+      "accion": {
+        "tipo": "tema",
+        "destino": "talleres"
+      },
+      "ejemplos": [
+        "hay talleres para niños",
+        "qué actividades hay el sábado",
+        "cómo me inscribo a un taller",
+        "tienen talleres de ciencia",
+        "qué hacen los domingos",
+        "hay cursos para chicos",
+        "a qué hora son los talleres",
+        "puedo hacer un cohete de agua"
+      ]
+    },
+    {
+      "id": "horario",
+      "titulo": "el horario",
+      "accion": {
+        "tipo": "dato",
+        "destino": "horario"
+      },
+      "ejemplos": [
+        "cuál es el horario",
+        "a qué hora abren",
+        "a qué hora cierran",
+        "qué días atienden",
+        "hasta qué hora están",
+        "abren los domingos",
+        "cuál es el horario del fin de semana",
+        "a qué hora puedo venir"
+      ]
+    },
+    {
+      "id": "abierto",
+      "titulo": "si está abierto ahora",
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "abierto"
+      },
+      "ejemplos": [
+        "está abierto ahora",
+        "ya cerraron",
+        "todavía atienden",
+        "están abiertos hoy",
+        "ya abrieron",
+        "puedo entrar ahorita",
+        "siguen abiertos",
+        "hoy abren"
+      ]
+    },
+    {
+      "id": "contacto",
+      "titulo": "el contacto",
+      "accion": {
+        "tipo": "dato",
+        "destino": "contacto"
+      },
+      "ejemplos": [
+        "cuál es el correo del museo",
+        "cómo me comunico con ustedes",
+        "a quién le escribo",
+        "tienen un correo",
+        "con quién hablo para pedir información",
+        "cómo los contacto",
+        "dónde pregunto algo",
+        "quién me puede informar"
+      ]
+    },
+    {
+      "id": "sobre_lugar",
+      "titulo": "qué es el museo",
+      "accion": {
+        "tipo": "dato",
+        "destino": "sobre_lugar"
+      },
+      "ejemplos": [
+        "qué es este lugar",
+        "qué es el museo aurora",
+        "de qué se trata este museo",
+        "qué salas tiene el museo",
+        "qué hay para ver aquí",
+        "cuéntame del museo",
+        "qué tipo de museo es",
+        "cuántas salas hay"
+      ]
+    },
+    {
+      "id": "dato:entradas",
+      "titulo": "el precio de la entrada",
+      "accion": {
+        "tipo": "dato",
+        "destino": "entradas"
+      },
+      "ejemplos": [
+        "cuánto cuesta la entrada",
+        "cuál es el precio",
+        "es gratis",
+        "cuánto pagan los niños",
+        "hay descuento para estudiantes",
+        "cuánto vale entrar",
+        "cuánto cobran",
+        "los abuelitos pagan"
+      ]
+    },
+    {
+      "id": "dato:planetario",
+      "titulo": "el planetario",
+      "accion": {
+        "tipo": "dato",
+        "destino": "planetario"
+      },
+      "ejemplos": [
+        "qué es el planetario",
+        "a qué hora es la función",
+        "cuánto dura la función del planetario",
+        "qué proyectan en el domo",
+        "cada cuánto hay función",
+        "cómo es el planetario",
+        "qué se ve en el planetario",
+        "la función tiene costo"
+      ]
+    },
+    {
+      "id": "dato:pendulo",
+      "titulo": "el péndulo de Foucault",
+      "accion": {
+        "tipo": "dato",
+        "destino": "pendulo"
+      },
+      "ejemplos": [
+        "qué es el péndulo",
+        "para qué sirve el péndulo",
+        "por qué se mueve el péndulo solo",
+        "qué demuestra el péndulo",
+        "el péndulo de fucó",
+        "cómo funciona el péndulo",
+        "quién inventó el péndulo",
+        "qué es esa bola que cuelga"
+      ]
+    },
+    {
+      "id": "dato:brazo_dibujante",
+      "titulo": "el brazo que dibuja",
+      "accion": {
+        "tipo": "dato",
+        "destino": "brazo_dibujante"
+      },
+      "ejemplos": [
+        "qué hace el brazo robótico",
+        "el robot que dibuja",
+        "me pueden hacer un retrato",
+        "cómo dibuja el brazo",
+        "cuánto se demora el dibujo",
+        "me puedo llevar el dibujo",
+        "el brazo dibuja personas",
+        "qué dibuja el robot"
+      ]
+    },
+    {
+      "id": "dato:fotos",
+      "titulo": "las fotos",
+      "accion": {
+        "tipo": "dato",
+        "destino": "fotos"
+      },
+      "ejemplos": [
+        "se pueden tomar fotos",
+        "puedo grabar video",
+        "se puede usar flash",
+        "dejan fotografiar",
+        "puedo sacar fotos en el planetario",
+        "está prohibido grabar",
+        "puedo hacer un video",
+        "se permiten fotografías"
+      ]
+    },
+    {
+      "id": "dato:accesibilidad",
+      "titulo": "la accesibilidad",
+      "accion": {
+        "tipo": "dato",
+        "destino": "accesibilidad"
+      },
+      "ejemplos": [
+        "el museo es accesible",
+        "puedo entrar en silla de ruedas",
+        "hay ascensor",
+        "puedo entrar con coche de bebé",
+        "hay escaleras",
+        "prestan sillas de ruedas",
+        "hay rampas",
+        "es fácil moverse para personas mayores"
+      ]
+    },
+    {
+      "id": "dato:cafeteria_info",
+      "titulo": "la cafetería",
+      "accion": {
+        "tipo": "dato",
+        "destino": "cafeteria_info"
+      },
+      "ejemplos": [
+        "hay cafetería",
+        "venden comida",
+        "se puede comer en las salas",
+        "qué venden en la cafetería",
+        "tienen café",
+        "puedo traer mi comida",
+        "hay algo de comer",
+        "venden jugos"
+      ]
+    }
+  ]
+}

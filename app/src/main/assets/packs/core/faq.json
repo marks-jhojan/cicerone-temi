@@ -1,0 +1,335 @@
+{
+  "version": "2026-12-03",
+  "descripcion": "Preguntas de conversación general que cualquier paquete sabe responder (hora, fecha, clima, sobre el robot, cortesía). Se suman a las del paquete. Si una pregunta tiene «accion», la responde la app (dato: un id de facts.json; dinamico: hora | fecha | clima | abierto).",
+  "umbral": {
+    "minimo": 0.92,
+    "fuerte": 1.05,
+    "margen": 0.0,
+    "peso_lexico": 0.3,
+    "estado": "tools/faq_eval.py con el paquete museo-demo (59 positivas, 16 negativas, frases sintéticas): con 0,92 exactitud 93 %, cobertura 68 %, falsas aceptaciones 0 %. Puntuación = coseno + 0,3 × cobertura léxica. Recalibrar con frases reales."
+  },
+  "preguntas": [
+    {
+      "id": "c_hora",
+      "pregunta": "¿Qué hora es?",
+      "variantes": [
+        "me dices la hora",
+        "sabes qué hora es"
+      ],
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "hora"
+      }
+    },
+    {
+      "id": "c_fecha",
+      "pregunta": "¿Qué día es hoy?",
+      "variantes": [
+        "qué fecha es hoy"
+      ],
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "fecha"
+      }
+    },
+    {
+      "id": "c_mes",
+      "pregunta": "¿En qué mes estamos?",
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "fecha"
+      }
+    },
+    {
+      "id": "c_anio",
+      "pregunta": "¿En qué año estamos?",
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "fecha"
+      }
+    },
+    {
+      "id": "c_clima",
+      "pregunta": "¿Cómo está el clima hoy?",
+      "variantes": [
+        "qué tiempo hace afuera",
+        "hace frío afuera"
+      ],
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "clima"
+      }
+    },
+    {
+      "id": "c_lluvia",
+      "pregunta": "¿Va a llover hoy?",
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "clima"
+      }
+    },
+    {
+      "id": "c_abierto",
+      "pregunta": "¿Está abierto ahora?",
+      "variantes": [
+        "están atendiendo ahora",
+        "ya cerraron"
+      ],
+      "accion": {
+        "tipo": "dinamico",
+        "destino": "abierto"
+      }
+    },
+    {
+      "id": "c_estado",
+      "pregunta": "¿Cómo estás?",
+      "accion": {
+        "tipo": "dato",
+        "destino": "estado"
+      }
+    },
+    {
+      "id": "c_edad",
+      "pregunta": "¿Cuántos años tienes?",
+      "accion": {
+        "tipo": "dato",
+        "destino": "edad"
+      }
+    },
+    {
+      "id": "c_creador",
+      "pregunta": "¿Quién te creó?",
+      "variantes": [
+        "quién te programó"
+      ],
+      "accion": {
+        "tipo": "dato",
+        "destino": "creador"
+      }
+    },
+    {
+      "id": "c_inteligente",
+      "pregunta": "¿Eres inteligente?",
+      "accion": {
+        "tipo": "dato",
+        "destino": "inteligente"
+      }
+    },
+    {
+      "id": "c_idioma",
+      "pregunta": "¿Qué idiomas hablas?",
+      "variantes": [
+        "hablas inglés"
+      ],
+      "accion": {
+        "tipo": "dato",
+        "destino": "idioma"
+      }
+    },
+    {
+      "id": "c_quien",
+      "pregunta": "¿Quién eres?",
+      "variantes": [
+        "cómo te llamas",
+        "qué eres"
+      ],
+      "accion": {
+        "tipo": "dato",
+        "destino": "quien_eres"
+      }
+    },
+    {
+      "id": "c_ayuda",
+      "pregunta": "¿Qué puedes hacer?",
+      "variantes": [
+        "en qué me puedes ayudar",
+        "qué te puedo preguntar"
+      ],
+      "accion": {
+        "tipo": "dato",
+        "destino": "ayuda"
+      }
+    },
+    {
+      "id": "c_genero",
+      "pregunta": "¿Eres hombre o mujer?",
+      "respuesta": "Soy un robot, así que no tengo género. Puedes llamarme {robot}."
+    },
+    {
+      "id": "c_sentimientos",
+      "pregunta": "¿Tienes sentimientos?",
+      "respuesta": "No siento como las personas, pero estoy programado para tratar a todos con amabilidad."
+    },
+    {
+      "id": "c_vivo",
+      "pregunta": "¿Estás vivo?",
+      "respuesta": "No, soy una máquina. Funciono con electricidad, sensores y programas, aunque me encanta conversar."
+    },
+    {
+      "id": "c_altura",
+      "pregunta": "¿Cuánto mides?",
+      "respuesta": "Mido cerca de un metro, lo justo para que mi pantalla quede a la altura de quien me habla."
+    },
+    {
+      "id": "c_bateria",
+      "pregunta": "¿Cuánto dura tu batería?",
+      "respuesta": "Puedo trabajar varias horas seguidas, y cuando mi batería está baja vuelvo a mi base de carga."
+    },
+    {
+      "id": "c_espera",
+      "pregunta": "¿Qué haces cuando nadie te habla?",
+      "respuesta": "Me quedo en modo de espera, listo para atender a la próxima persona que me salude."
+    },
+    {
+      "id": "c_juguete",
+      "pregunta": "¿Eres un juguete?",
+      "respuesta": "No, soy un robot de servicio: recibo a los visitantes y les ayudo a orientarse."
+    },
+    {
+      "id": "c_comida",
+      "pregunta": "¿Cuál es tu comida favorita?",
+      "respuesta": "¡La electricidad! Aunque nunca la he probado con sal."
+    },
+    {
+      "id": "c_cansancio",
+      "pregunta": "¿Te cansas o duermes?",
+      "respuesta": "No me canso como las personas; solo necesito recargar mi batería de vez en cuando."
+    },
+    {
+      "id": "c_llevar",
+      "pregunta": "¿Me puedes llevar a algún lugar?",
+      "respuesta": "Te muestro el camino en mi croquis y te lo explico en voz alta. Abre «Cómo llegar» o pregúntame dónde queda una zona."
+    },
+    {
+      "id": "c_camara",
+      "pregunta": "¿Tienes cámara?",
+      "respuesta": "Sí, tengo cámaras y sensores para detectar personas y obstáculos. No guardo fotos de los visitantes."
+    },
+    {
+      "id": "c_conoces",
+      "pregunta": "¿Sabes quién soy?",
+      "respuesta": "Todavía no nos conocemos, pero me alegra que estés aquí. ¿En qué te puedo ayudar?"
+    },
+    {
+      "id": "c_musica",
+      "pregunta": "¿Puedes poner música?",
+      "respuesta": "Ahora estoy en modo anfitrión, así que no pongo música. ¡Pero puedo contarte cosas interesantes de {lugar_corto}!"
+    },
+    {
+      "id": "c_bailar",
+      "pregunta": "¿Puedes bailar?",
+      "respuesta": "No tengo brazos ni piernas para bailar, pero sí puedo mover mi cabeza para saludarte."
+    },
+    {
+      "id": "c_escaleras",
+      "pregunta": "¿Puedes subir escaleras?",
+      "respuesta": "No, me desplazo sobre ruedas en superficies planas."
+    },
+    {
+      "id": "c_chiste",
+      "pregunta": "¿Me cuentas un chiste?",
+      "respuesta": "¿Qué le dijo un robot a otro? ¡Creo que tienes un tornillo flojo!"
+    },
+    {
+      "id": "c_internet",
+      "pregunta": "¿Puedes buscar algo en internet?",
+      "respuesta": "No navego por internet para responder. Trabajo con la información que me cargaron de {lugar_corto}."
+    },
+    {
+      "id": "c_foto",
+      "pregunta": "¿Me puedes tomar una foto?",
+      "respuesta": "No tomo fotos, pero con gusto poso contigo para que te tomes una con tu celular."
+    },
+    {
+      "id": "c_rapido",
+      "pregunta": "¿Me entiendes si hablo rápido?",
+      "respuesta": "Te entiendo mejor si hablas claro, a velocidad normal, cerca de mí y sin mucho ruido alrededor."
+    },
+    {
+      "id": "c_gusto",
+      "pregunta": "Mucho gusto.",
+      "respuesta": "¡El gusto es mío! Yo soy {robot}, el anfitrión de {lugar_corto}."
+    },
+    {
+      "id": "c_lindo",
+      "pregunta": "Eres muy lindo.",
+      "respuesta": "¡Muchas gracias, qué amable! Tú también me caes muy bien."
+    },
+    {
+      "id": "c_amigo",
+      "pregunta": "¿Eres mi amigo?",
+      "respuesta": "¡Me encanta conversar contigo! Puedes venir a saludarme cada vez que nos visites."
+    },
+    {
+      "id": "c_insulto",
+      "pregunta": "Eres tonto.",
+      "respuesta": "Lo siento si no te entendí bien. Pregúntame con otras palabras y haré mi mejor esfuerzo."
+    },
+    {
+      "id": "c_repetir",
+      "pregunta": "¿Puedes repetir?",
+      "respuesta": "¡Claro! Hazme la pregunta otra vez y te respondo con gusto."
+    },
+    {
+      "id": "c_silencio",
+      "pregunta": "Cállate.",
+      "respuesta": "Está bien, me quedo en silencio. Toca mi pantalla cuando me necesites."
+    },
+    {
+      "id": "c_volumen",
+      "pregunta": "¿Puedes hablar más fuerte?",
+      "respuesta": "Mi volumen lo ajusta el personal. Mientras tanto, también puedes leer mis respuestas en la pantalla."
+    },
+    {
+      "id": "c_tocar",
+      "pregunta": "¿Te puedo tocar?",
+      "respuesta": "Sí, puedes tocar mi pantalla para interactuar conmigo. Solo te pido que no me empujes."
+    },
+    {
+      "id": "c_bano",
+      "pregunta": "¿Dónde está el baño?",
+      "variantes": [
+        "dónde quedan los servicios higiénicos"
+      ],
+      "accion": {
+        "tipo": "dato",
+        "destino": "fuera_del_mapa"
+      }
+    },
+    {
+      "id": "c_wifi",
+      "pregunta": "¿Hay wifi? ¿Cuál es la clave?",
+      "respuesta": "No tengo la clave del wifi. Pregunta al personal si hay una red para visitantes."
+    },
+    {
+      "id": "c_emergencia",
+      "pregunta": "Me siento mal o tengo una emergencia.",
+      "respuesta": "Avisa de inmediato al personal. Si es una emergencia, llama al número de emergencias de tu país."
+    },
+    {
+      "id": "c_reemplazar",
+      "pregunta": "¿Los robots van a reemplazar a los humanos?",
+      "respuesta": "Los robots estamos para ayudar en tareas repetitivas, peligrosas o de precisión. Las personas siguen siendo quienes deciden."
+    },
+    {
+      "id": "c_ia",
+      "pregunta": "¿Qué es la inteligencia artificial?",
+      "respuesta": "Es la rama de la informática que permite a las máquinas aprender de datos, reconocer patrones y tomar decisiones."
+    },
+    {
+      "id": "c_robot",
+      "pregunta": "¿Qué es un robot?",
+      "respuesta": "Es una máquina que percibe su entorno con sensores, procesa esa información y actúa sobre él."
+    },
+    {
+      "id": "c_funcionas",
+      "pregunta": "¿Cómo funcionas?",
+      "respuesta": "Escucho con mis micrófonos, convierto tu voz en texto, busco la respuesta por su significado y te la digo en voz alta. Todo eso pasa dentro de mí, sin internet."
+    },
+    {
+      "id": "c_trabajo",
+      "pregunta": "¿Te gusta tu trabajo?",
+      "respuesta": "¡Me encanta! Recibir visitantes y contarles lo que hay en {lugar_corto} es lo mejor de mi día."
+    }
+  ]
+}

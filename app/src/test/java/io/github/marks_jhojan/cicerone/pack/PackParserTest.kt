@@ -76,6 +76,14 @@ class PackParserTest {
         assertEquals(2, kb.getAsJsonArray("intenciones").size())
     }
 
+    @Test fun parse_packItemReplacesCoreItemWithSameId() {
+        val faq = """{"preguntas": [{"id": "c1", "pregunta": "¿Qué hora es?", "respuesta": "La hora del paquete."}]}"""
+        val p = (parse(with(PackParser.FAQ, faq)) as PackResult.Ok).pack
+        val items = com.google.gson.JsonParser.parseString(p.faqJson).asJsonObject.getAsJsonArray("preguntas")
+        assertEquals(1, items.size())
+        assertEquals("La hora del paquete.", items[0].asJsonObject.get("respuesta").asString)
+    }
+
     @Test fun parse_missingPackJson_invalid() {
         assertEquals(listOf("pack.json requerido"), errors(TestPacks.HOUSE - PackParser.PACK))
     }
