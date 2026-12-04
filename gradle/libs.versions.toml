@@ -1,0 +1,44 @@
+# Versiones fijadas a propósito (no actualizar sin probar en el Temi):
+# - AGP 8.7.3 + Gradle 8.11.1 + JDK 17  -> estable y dentro de "Plugin 8.x" del enunciado.
+# - temiSdk 1.134.1 es la del enunciado. Subir a 1.138.0 solo si el launcher del robot es >= 138.
+[versions]
+agp = "8.7.3"
+kotlin = "2.0.21"
+coreKtx = "1.13.1"
+appcompat = "1.7.0"
+material = "1.12.0"
+constraintlayout = "2.1.4"
+fragment = "1.8.5"
+lifecycle = "2.8.7"
+coroutines = "1.9.0"
+temiSdk = "1.134.1"
+okhttp = "4.12.0"
+gson = "2.11.0"
+lottie = "6.5.2"
+# Reconocimiento de voz offline (oct 28): vosk-android + JNA como AAR (el JAR de JNA no trae .so de Android)
+vosk = "0.3.47"
+jna = "5.13.0"
+# Búsqueda semántica local (Fase B, 10 nov): modelo de embeddings ONNX INT8 en el robot
+onnxruntime = "1.20.0"
+junit = "4.13.2"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+androidx-fragment-ktx = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "fragment" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+temi-sdk = { group = "com.robotemi", name = "sdk", version.ref = "temiSdk" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+lottie = { group = "com.airbnb.android", name = "lottie", version.ref = "lottie" }
+vosk-android = { group = "com.alphacephei", name = "vosk-android", version.ref = "vosk" }
+jna = { group = "net.java.dev.jna", name = "jna", version.ref = "jna" }
+onnxruntime-android = { group = "com.microsoft.onnxruntime", name = "onnxruntime-android", version.ref = "onnxruntime" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

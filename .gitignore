@@ -1,0 +1,28 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+# Datos del servidor de IA: nunca al repo
+secrets.properties
+# Modelo de voz Vosk (~50 MB): lo descarga Gradle (tarea downloadVoskModel)
+/app/src/main/assets/vosk-es/
+
+# Búsqueda semántica: modelo ONNX (~120 MB) y tokenizador; los genera tools/export_model.py
+/app/src/main/assets/semantic/model.onnx
+/app/src/main/assets/semantic/tokenizer.json
+/tools/.model_export/
+__pycache__/
+
+# Entregables locales (APK, modelo): se publican como Release, no en Git
+/dist/
+tools/build_log.txt

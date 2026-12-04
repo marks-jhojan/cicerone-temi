@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bloquea el commit si algún archivo preparado contiene términos de la lista privada.
+exec python3 tools/trace_scan.py --staged || exec python tools/trace_scan.py --staged
