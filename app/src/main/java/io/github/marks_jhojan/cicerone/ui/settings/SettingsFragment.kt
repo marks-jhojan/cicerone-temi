@@ -182,7 +182,8 @@ class SettingsFragment : BaseFragment(), RobotStatusAware {
             appendLine()
             appendLine("Acceso por ADB (sin PIN):")
             appendLine("adb shell am start -n $appId/$activity --es open settings")
-            append("adb shell am start -n $appId/$activity --es open diag")
+            appendLine("adb shell am start -n $appId/$activity --es open diag")
+            append("adb shell am start -n $appId/$activity --es pack <id-del-paquete>")
         }
     }
 

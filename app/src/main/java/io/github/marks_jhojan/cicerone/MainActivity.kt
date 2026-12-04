@@ -97,6 +97,8 @@ class MainActivity : AppCompatActivity(), RobotController.Listener {
         setContentView(binding.root)
 
         config = ConfigManager(this)
+        // Cambio de paquete por ADB: --es pack <id> (se guarda y se usa desde este arranque)
+        intent?.getStringExtra(EXTRA_PACK)?.let { config.packId = it; intent.removeExtra(EXTRA_PACK) }
         // Contenido: paquete `core` + el paquete elegido en Ajustes (assets/packs). Si no carga, la app
         // arranca igual y Diagnósticos muestra los errores.
         Content.set(PackRepository.load(config.packId) { path ->
@@ -161,6 +163,11 @@ class MainActivity : AppCompatActivity(), RobotController.Listener {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        // Otro paquete con la app abierta: se recrea la Activity para cargarlo desde cero
+        if (intent.getStringExtra(EXTRA_PACK) != null) {
+            recreate()
+            return
+        }
         handleLaunchIntent(intent)
     }
 
@@ -362,6 +369,7 @@ class MainActivity : AppCompatActivity(), RobotController.Listener {
      * Acceso por ADB, sin tocar la pantalla (no pide PIN: ADB ya es acceso privilegiado):
      *   adb shell am start -n <applicationId>/io.github.marks_jhojan.cicerone.MainActivity --es open settings
      *   ... --es open diag
+     *   ... --es pack museo-demo        (cambia el paquete de contenido)
      */
     private fun handleLaunchIntent(intent: Intent?) {
         val target = intent?.getStringExtra(EXTRA_OPEN) ?: return
@@ -468,6 +476,7 @@ class MainActivity : AppCompatActivity(), RobotController.Listener {
         private const val REQ_MIC = 41
         private const val WAKE_RESUME_DELAY_MS = 500L
         const val EXTRA_OPEN = "open"
+        const val EXTRA_PACK = "pack"
         private const val TOUCH_TAG = "CiceroneTouch"
         private const val PACK_TAG = "CiceronePack"
         private const val TOUCH_LOG_SIZE = 8

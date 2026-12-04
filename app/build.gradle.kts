@@ -126,10 +126,43 @@ val downloadVoskModel by tasks.registering {
     }
 }
 
-tasks.named("preBuild") { dependsOn(downloadVoskModel) }
+/**
+ * Modelo semántico (paraphrase-multilingual-MiniLM-L12-v2 en ONNX INT8, ~113 MB, Apache 2.0) y su
+ * tokenizador. Pesan más de lo que GitHub acepta en Git, así que viven en un Release del repo.
+ * Si no se pueden descargar (sin internet), la app compila igual: el asistente responde solo con
+ * reglas y Diagnósticos lo indica. Alternativa: python tools/export_model.py
+ */
+val semanticModelUrl = "https://github.com/marks-jhojan/cicerone-temi/releases/download/model-v1/cicerone-semantic-model.zip"
+val semanticAssetsDir = file("src/main/assets/semantic")
+val downloadSemanticModel by tasks.registering {
+    group = "cicerone"
+    description = "Descarga model.onnx y tokenizer.json del Release model-v1 en src/main/assets/semantic"
+    val model = File(semanticAssetsDir, "model.onnx")
+    val tokenizer = File(semanticAssetsDir, "tokenizer.json")
+    onlyIf { !model.exists() || !tokenizer.exists() }
+    doLast {
+        val zip = layout.buildDirectory.file("downloads/cicerone-semantic-model.zip").get().asFile
+        zip.parentFile.mkdirs()
+        try {
+            if (!zip.exists() || zip.length() < 1_000_000) {
+                logger.lifecycle("Descargando el modelo semántico …")
+                URI(semanticModelUrl).toURL().openStream().use { input -> zip.outputStream().use { input.copyTo(it) } }
+            }
+            project.copy {
+                from(project.zipTree(zip)) { include("model.onnx", "tokenizer.json") }
+                into(semanticAssetsDir)
+            }
+        } catch (e: Exception) {
+            logger.warn("No se pudo descargar el modelo semántico ($e). La app funcionará solo con reglas; " +
+                "descárgalo a mano del Release model-v1 o corre tools/export_model.py.")
+        }
+    }
+}
 
-// Las pruebas del asistente local (LocalBrainTest) corren en cada APK de debug: si una pregunta
-// frecuente deja de reconocerse, el APK no se genera.
+tasks.named("preBuild") { dependsOn(downloadVoskModel, downloadSemanticModel) }
+
+// Las pruebas unitarias corren en cada APK de debug: si el paquete de ejemplo deja de validar o una
+// pregunta frecuente deja de reconocerse, el APK no se genera.
 afterEvaluate {
     tasks.named("assembleDebug") { dependsOn("testDebugUnitTest") }
 }
