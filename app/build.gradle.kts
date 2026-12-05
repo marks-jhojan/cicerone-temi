@@ -15,7 +15,7 @@ android {
         // Temi exige targetSdk 28 para sus servicios del sistema
         targetSdk = 28
         versionCode = 200
-        versionName = "2.0.0-dev"
+        versionName = "2.0.0"
 
         // Temi V3 es arm64 (RK3399). x86_64 solo para el emulador. Reduce el APK (libvosk por ABI).
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
