@@ -114,7 +114,9 @@ tools/         Calibration and model export scripts, pack test sets
 
 ## Author
 
-**Jhojan Jiménez**, Robotics and AI Engineering student. Personal project.
+**Jhojan Jiménez**, Robotics and AI Engineering student.
+
+Independent version derived from a university team project. It does not represent the institution or the rest of the team.
 
 ## License
 

@@ -73,7 +73,9 @@ Las herramientas usan el mismo modelo ONNX, tokenizador, normalización y combin
 
 ## Autor
 
-**Jhojan Jiménez**, estudiante de Ingeniería en Robótica e Inteligencia Artificial. Proyecto personal.
+**Jhojan Jiménez**, estudiante de Ingeniería en Robótica e Inteligencia Artificial.
+
+Versión independiente derivada de un proyecto universitario hecho en equipo. No representa a la institución ni al resto del equipo.
 
 ## Licencia
 
