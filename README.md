@@ -70,7 +70,7 @@ cd cicerone-temi
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The first build downloads the Vosk Spanish model (~39 MB) and the semantic model from this repository's `model-v1` release (~130 MB). Without them the app still builds and answers with rules only.
+The first build downloads the Vosk Spanish model (~39 MB) and the semantic model from this repository's `model-v1` release (~130 MB). That release is not published yet; meanwhile, generate the model with `tools/export_model.py`. Without them the app still builds and answers with rules only.
 
 Install on a Temi (or an Android tablet/emulator for the UI):
 

@@ -43,7 +43,7 @@ cd cicerone-temi
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-La primera compilación descarga el modelo de voz en español de Vosk (~39 MB) y el modelo semántico desde el Release `model-v1` de este repositorio (~130 MB). Sin ellos la app compila igual y responde solo con reglas.
+La primera compilación descarga el modelo de voz en español de Vosk (~39 MB) y el modelo semántico desde el Release `model-v1` de este repositorio (~130 MB). Ese Release aún no está publicado; mientras tanto, genera el modelo con `tools/export_model.py`. Sin ellos la app compila igual y responde solo con reglas.
 
 Instalación en un Temi (o en una tablet o emulador Android para ver la interfaz):
 
